@@ -1,4 +1,4 @@
-# DropGuard: Supervised Student Dropout Risk Prediction and Counseling System
+# Help-y: Supervised Student Dropout Risk Prediction and Counseling System
 
 > **Course Project:** INT395 — Supervised Learning  
 > **System Scope:** End-to-end supervised binary classification pipeline that predicts student attrition risk from academic and socioeconomic indicators, coupled with a template-driven automated counseling intervention engine.
@@ -7,7 +7,7 @@
 
 ## Executive Summary
 
-Academic institutions frequently struggle to detect students at risk of academic failure or course dropout early enough to stage effective interventions. **DropGuard** formalizes this challenge as a supervised binary classification task: given a student's prior academic history, demographic background, and behavioral telemetry, the system computes a calibrated at-risk probability $P(y = 1 \mid X)$ and translates localized Shapley values (SHAP) into non-judgmental, actionable counseling protocols for academic advisors.
+Academic institutions frequently struggle to detect students at risk of academic failure or course dropout early enough to stage effective interventions. **Help-y** formalizes this challenge as a supervised binary classification task: given a student's prior academic history, demographic background, and behavioral telemetry, the system computes a calibrated at-risk probability $P(y = 1 \mid X)$ and translates localized Shapley values (SHAP) into non-judgmental, actionable counseling protocols for academic advisors.
 
 ---
 
@@ -15,7 +15,7 @@ Academic institutions frequently struggle to detect students at risk of academic
 
 ![DropGuard Interactive Inference and Telemetry Interface](reports/figures/app_dashboard.png)
 
-*Figure 1: The DropGuard interactive operational interface (`app/streamlit_app.py`). The dashboard integrates real-time student telemetry controls in the sidebar, held-out model diagnostic benchmarks (Random Forest test ROC-AUC: 0.963, 100% at-risk sensitivity at $\tau = 0.338$), localized SHAP feature attribution decomposition, and automated counseling synthesis.*
+*Figure 1: The Help-y interactive operational interface (`app/streamlit_app.py`). The dashboard integrates real-time student telemetry controls in the sidebar, held-out model diagnostic benchmarks (Random Forest test ROC-AUC: 0.963, 100% at-risk sensitivity at $\tau = 0.338$), localized SHAP feature attribution decomposition, and automated counseling synthesis.*
 
 ---
 
@@ -161,7 +161,7 @@ Model predictions are interpreted using TreeSHAP. Global feature importance rank
 5. **`studytime` (Weekly Study Hours):** Protective factor when $\ge 3$ hours/week.
 
 ### Rule-Based Counseling Synthesis
-DropGuard rejects opaque generative text models in favor of a deterministic, audit-compliant template system (`src/dropguard/counseling.py`). It extracts the top 3 localized SHAP feature attributions and generates structured academic memos:
+Help-y rejects opaque generative text models in favor of a deterministic, audit-compliant template system (`src/dropguard/counseling.py`). It extracts the top 3 localized SHAP feature attributions and generates structured academic memos:
 
 ```markdown
 ## Student Case File: Test Index #150
