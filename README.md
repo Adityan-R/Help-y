@@ -29,7 +29,7 @@ Academic institutions frequently struggle to detect students at risk of academic
   - **Aggregated Cohort:** $n = 1,044$ students across 32 predictive features and academic targets.
 
 ### Target Proxy Formulation
-Because the raw UCI dataset tracks final period grades rather than explicit dropout timestamps, DropGuard defines a standardized academic failure proxy:
+Because the raw UCI dataset tracks final period grades rather than explicit dropout timestamps, Help-Y defines a standardized academic failure proxy:
 
 $$\text{at\_risk} = \begin{cases} 1 & \text{if } G3 < 10 \\ 0 & \text{if } G3 \ge 10 \end{cases}$$
 
